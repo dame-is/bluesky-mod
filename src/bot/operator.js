@@ -1476,7 +1476,7 @@ export function buildActionTools(ctx, deps = DEPS) {
                 named
                   ? named.map((i, n) => i.did || actors[n]).join(' ')
                   : label
-                    ? `${label} asof=${asOf}`
+                    ? `${label} ${labelBands.join(',')} asof=${asOf}`
                     : bands.join(',')
               }${target?.bound ? '' : namedToken(target)}`,
             ],
@@ -1494,7 +1494,7 @@ export function buildActionTools(ctx, deps = DEPS) {
             named
               ? named.map((i, n) => i.did || actors[n]).join(' ')
               : label
-                ? `${label} asof=${asOf}`
+                ? `${label} ${labelBands.join(',')} asof=${asOf}`
                 : bands.join(',')
           }`;
           return askList(
