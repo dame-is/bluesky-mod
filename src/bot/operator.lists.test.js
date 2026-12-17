@@ -206,6 +206,19 @@ describe('approve_plan with several lists', () => {
     ]);
   });
 
+  it('keeps a label approval to the bands it counted when it asks for the list', async () => {
+    const d = deps({ applyPlanToTriage: vi.fn() });
+    const ctx = ctxFor('add the hostile ones on 3f9a2c1b');
+    const tools = buildActionTools(ctx, d);
+    await tools.approve_plan.execute({ code: '3f9a2c1b', label: 'hostile' });
+    expect(d.applyPlanToTriage).not.toHaveBeenCalled();
+    expect(ctx.listMenus[0].commandsFor({ rkey: '3main' })).toEqual([
+      expect.stringMatching(
+        /^approve 3f9a2c1b hostile PERIPHERAL,UNKNOWN asof=\S+ list:3main$/,
+      ),
+    ]);
+  });
+
   it('refuses a list other than the one a plan is bound to', async () => {
     PLAN.list_uri = MAIN;
     const d = deps();
